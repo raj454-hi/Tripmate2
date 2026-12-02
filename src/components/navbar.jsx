@@ -1,0 +1,3 @@
+import {Link,useNavigate} from 'react-router-dom';
+import './navbar.css';
+export default function Navbar(){const nav=useNavigate(); const logged=!!localStorage.getItem('tripmateToken'); const logout=()=>{localStorage.removeItem('tripmateToken');localStorage.removeItem('tripmateUser');nav('/');}; return <nav className="nav"><Link className="brand" to="/"><span>✦</span><div><b>tripmate</b><small>YOUR JOURNEY, WELL PLANNED</small></div></Link><div className="links"><Link to="/">Home</Link>{logged&&<><Link to="/dashboard">Dashboard</Link><Link to="/create-trip">Create trip</Link><Link to="/expenses">Expenses</Link></>}{logged?<button onClick={logout}>Logout</button>:<><Link to="/login">Login</Link><Link className="nav-cta" to="/register">Get started</Link></>}</div></nav>}

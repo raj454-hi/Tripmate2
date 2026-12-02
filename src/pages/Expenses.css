@@ -1,0 +1,496 @@
+/* =========================================
+   EXPENSES PAGE
+========================================= */
+
+.page {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: linear-gradient(
+    135deg,
+    #f7faf5 0%,
+    #eef4eb 50%,
+    #f8faf7 100%
+  );
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.page h1 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 800;
+  color: #20251f;
+}
+
+.muted {
+  color: #7c8378;
+  font-size: 14px;
+}
+
+.page > .container > .muted {
+  margin-top: 8px;
+  margin-bottom: 28px;
+}
+
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.error {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: #fff0f0;
+  border: 1px solid #f2c8c8;
+  color: #c73535;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.expense-layout {
+  display: grid;
+  grid-template-columns: 265px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+
+/* =========================================
+   GLASS CARD
+========================================= */
+
+.glass {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 45px rgba(53, 67, 48, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+
+/* =========================================
+   EXPENSE FORM
+========================================= */
+
+.expense-form {
+  border-radius: 22px;
+  padding: 20px;
+}
+
+.expense-form h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  color: #20251f;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+  color: #555d51;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dce2d8;
+  background: rgba(255, 255, 255, 0.85);
+  color: #242922;
+  border-radius: 11px;
+  padding: 10px 11px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  border-color: #b9ef42;
+  box-shadow: 0 0 0 3px rgba(185, 239, 66, 0.16);
+}
+
+.form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn.primary {
+  background: #caff45;
+  color: #1e2719;
+}
+
+.btn.primary:hover {
+  background: #bbed35;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(174, 219, 55, 0.25);
+}
+
+.btn.dark {
+  margin-top: 8px;
+  background: #20251f;
+  color: white;
+}
+
+.btn.dark:hover {
+  background: #30372d;
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   TRIP EXPENSES
+========================================= */
+
+.trip-expenses {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.expense-trip {
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 18px;
+}
+
+
+/* =========================================
+   TRIP HEADER
+========================================= */
+
+.expense-trip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e6eae3;
+}
+
+.expense-trip-head h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  color: #20251f;
+}
+
+.expense-trip-head b {
+  color: #20251f;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   BUDGET SUMMARY
+========================================= */
+
+.budget-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.budget-item {
+  padding: 13px;
+  border-radius: 14px;
+  background: #f6f8f4;
+  border: 1px solid #e3e8df;
+  transition: 0.2s ease;
+}
+
+.budget-item:hover {
+  transform: translateY(-2px);
+}
+
+.budget-item span {
+  display: block;
+  margin-bottom: 5px;
+  color: #7b8276;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.budget-item strong {
+  display: block;
+  color: #20251f;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+
+/* =========================================
+   REMAINING BUDGET
+========================================= */
+
+.remaining-budget {
+  background: #eef9e9;
+  border-color: #cce8c4;
+}
+
+.remaining-budget span {
+  color: #5b8054;
+}
+
+.remaining-budget strong {
+  color: #3d8635;
+}
+
+
+/* =========================================
+   OVER BUDGET
+========================================= */
+
+.over-budget {
+  background: #fff0f0;
+  border-color: #f0caca;
+}
+
+.over-budget span {
+  color: #a45b5b;
+}
+
+.over-budget strong {
+  color: #d23d3d;
+}
+
+
+/* =========================================
+   BUDGET SUCCESS MESSAGE
+========================================= */
+
+.budget-success {
+  padding: 10px 13px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: #f0faed;
+  border: 1px solid #d6edcf;
+  color: #43853d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   BUDGET WARNING
+========================================= */
+
+.budget-warning {
+  padding: 10px 13px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: #fff0f0;
+  border: 1px solid #f2cece;
+  color: #d23d3d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   EXPENSE ROW
+========================================= */
+
+.expense-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #ecefe9;
+}
+
+.expense-row:last-child {
+  border-bottom: none;
+}
+
+.expense-row > div:first-child {
+  min-width: 0;
+}
+
+.expense-row b {
+  display: block;
+  color: #20251f;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.expense-row small {
+  display: block;
+  color: #8a9085;
+  font-size: 10px;
+}
+
+.expense-row > strong {
+  color: #20251f;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   EDIT / DELETE BUTTONS
+========================================= */
+
+.expense-row > div:last-child {
+  display: flex;
+  gap: 6px;
+}
+
+.expense-row button {
+  border: 1px solid #dfe4db;
+  background: #f7f9f5;
+  color: #42493e;
+  padding: 6px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.expense-row button:hover {
+  background: #e9eee5;
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   EMPTY EXPENSE MESSAGE
+========================================= */
+
+.expense-trip > .muted {
+  padding: 15px 0 5px;
+  margin: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .expense-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .expense-form {
+    max-width: 100%;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+  .page {
+    padding: 25px 16px;
+  }
+
+  .page h1 {
+    font-size: 30px;
+  }
+
+  .budget-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .expense-trip-head {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .expense-row {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .expense-row > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 450px) {
+
+  .two {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .expense-form {
+    padding: 16px;
+  }
+
+  .expense-trip {
+    padding: 14px;
+  }
+
+  .expense-row {
+    grid-template-columns: 1fr;
+  }
+
+  .expense-row > strong {
+    margin-top: -2px;
+  }
+
+  .expense-row > div:last-child {
+    grid-column: auto;
+  }
+
+}
